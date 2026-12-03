@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 4: Virtual Machine Setup &amp; Configuration — Group 14</title>
+<style>
+  :root {
+    --ink: #14162B;
+    --berry: #8F1C5E;
+    --cream-top: #E6DFD3;
+    --cream-bot: #FAF6EE;
+    --cyan: #58DFCE;
+    --yellow: #FFE047;
+    --pink: #FF73B8;
+    --lime: #9CE632;
+    --purple: #BA9EFF;
+    --coral: #FF8A8A;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'New York', serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--cream-top) 0%, var(--cream-bot) 30%, var(--cream-bot) 100%);
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .eyebrow {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 13px; font-weight: 700; letter-spacing: 2.2px;
+    color: var(--berry); text-transform: uppercase; margin-bottom: 6px;
+  }
+  h1, h2, h3 {
+    font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 800; color: var(--ink); letter-spacing: -0.4px;
+  }
+  h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 10px; }
+  h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 14px; }
+  .card {
+    background: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+  .bg-yellow { background: var(--yellow); }
+  .bg-cyan { background: var(--cyan); }
+  .bg-pink { background: var(--pink); }
+  .bg-lime { background: var(--lime); }
+  .bg-purple { background: var(--purple); }
+  .bg-coral { background: var(--coral); }
+
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
+  .btn {
+    font-family: Menlo, monospace; font-size: 13px; font-weight: 700;
+    border: 2.5px solid var(--ink); border-radius: 999px;
+    padding: 8px 16px; background: var(--white); color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); cursor: pointer; text-decoration: none;
+  }
+  .btn:focus-visible, .opt-btn:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid var(--berry); outline-offset: 2px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .subcard {
+    border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px;
+    background: var(--white); box-shadow: 4px 4px 0 var(--ink);
+  }
+  label { display: block; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+  input[type="range"] { width: 100%; accent-color: var(--berry); margin-bottom: 12px; }
+  select {
+    width: 100%; padding: 10px; border: 2.5px solid var(--ink); border-radius: 10px;
+    font-family: Georgia, serif; font-size: 15px; background: #FAF6EE; margin-bottom: 12px;
+  }
+  code {
+    font-family: Menlo, monospace; font-size: 13px; background: #14162B; color: #FFE047;
+    padding: 2px 6px; border-radius: 6px;
+  }
+  .q-block { border: 2.5px solid var(--ink); border-radius: 14px; padding: 16px; margin-bottom: 14px; background: var(--white); }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; margin-top: 8px;
+    padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px;
+    background: #FAF6EE; color: var(--ink); font-family: Georgia, serif; font-size: 15px; cursor: pointer;
+  }
+  .opt-btn.correct { background: var(--lime); font-weight: 700; }
+  .opt-btn.wrong { background: var(--coral); }
+  .feedback { margin-top: 8px; font-family: Menlo, monospace; font-size: 12.5px; font-weight: 700; }
+  footer { text-align: center; font-family: Menlo, monospace; font-size: 12px; color: #57544A; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">IT WORLD ESSENTIALS · GROUP 14 · PROJECT 4 INTERACTIVE LAB</div>
+  <h1>Virtual Machine Setup &amp; Configuration Guide 🖥️</h1>
+  <p style="font-size:17px; max-width:860px;">
+    Interactive companion for Galgotias University (L&amp;T EduTech). Plan safe host-to-guest VM resources, choose the right virtual networking mode, diagnose common setup errors, and test your virtualization knowledge with a 6-question quiz.
+  </p>
+
+  <nav class="nav-pills" aria-label="Guide Sections">
+    <a class="btn bg-yellow" href="#allocator">👉 Start Here: 1. VM Resource Planner</a>
+    <a class="btn bg-cyan" href="#network">2. Network Mode Picker</a>
+    <a class="btn bg-pink" href="#troubleshoot">3. Troubleshooting Finder</a>
+    <a class="btn bg-lime" href="#quiz">4. 6-Question Quiz</a>
+    <a class="btn bg-purple" href="#glossary">5. Glossary</a>
+  </nav>
+
+  <!-- QUICK SUMMARY -->
+  <section class="card" style="padding:16px 20px;">
+    <div class="eyebrow">QUICK SUMMARY · CORE VM SETUP IN 3 STEPS</div>
+    <div class="grid-3">
+      <div class="subcard bg-cyan" style="padding:12px 14px;">
+        <strong>1. Pick Hypervisor:</strong> VirtualBox or VMware on x86_64 laptops; UTM or VMware Fusion on Apple Silicon (ARM64).
+      </div>
+      <div class="subcard bg-yellow" style="padding:12px 14px;">
+        <strong>2. Allocate Safely:</strong> Keep Guest RAM ≤ 50% of Host RAM, assign 2 vCPUs, and use a dynamically allocated disk.
+      </div>
+      <div class="subcard bg-lime" style="padding:12px 14px;">
+        <strong>3. Configure &amp; Snapshot:</strong> Match ISO architecture, set NAT/Bridged networking, enable Shared Folders, and take a Base Snapshot.
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. INTERACTIVE VM RESOURCE PLANNER -->
+  <section id="allocator" class="card bg-yellow">
+    <div class="eyebrow">👉 START HERE · INTERACTIVE 1 · HARDWARE ALLOCATION</div>
+    <h2>Safe VM Resource Planner ⚙️</h2>
+    <p style="margin-bottom:14px;">Enter your host computer's specs (pre-loaded with our verified <strong>Apple M1 · 8-Core · 8 GB RAM</strong> baseline) to compute safe Guest VM settings without freezing your host OS:</p>
+    <div class="grid-2">
+      <div class="subcard">
+        <label for="hostArch">Host CPU Architecture:</label>
+        <select id="hostArch" onchange="planVM()">
+          <option value="arm64" selected>Apple Silicon (M1/M2/M3/M4 — ARM64)</option>
+          <option value="x86_64">Intel / AMD Laptop (Windows/Linux — x86_64)</option>
+        </select>
+
+        <label for="hostRam">Host Total RAM (GB): <span id="vRam">8</span> GB</label>
+        <input id="hostRam" type="range" min="4" max="32" step="4" value="8" oninput="planVM()">
+
+        <label for="hostCpu">Host CPU Cores: <span id="vCpu">8</span> cores</label>
+        <input id="hostCpu" type="range" min="2" max="16" step="2" value="8" oninput="planVM()">
+
+        <label for="hostDisk">Available Free Storage (GB): <span id="vDisk">25</span> GB</label>
+        <input id="hostDisk" type="range" min="5" max="120" step="5" value="25" oninput="planVM()">
+      </div>
+
+      <div class="subcard" id="vmPlanOut" aria-live="polite" style="display:flex; flex-direction:column; justify-content:space-between;"></div>
+    </div>
+  </section>
+
+  <!-- 2. VIRTUAL NETWORKING MODE PICKER -->
+  <section id="network" class="card bg-cyan">
+    <div class="eyebrow">INTERACTIVE 2 · VIRTUAL NETWORKING</div>
+    <h2>NAT vs. Bridged vs. Host-Only Picker 🌐</h2>
+    <div class="grid-2">
+      <div class="subcard">
+        <label for="netGoal">What does your VM need to talk to?</label>
+        <select id="netGoal" onchange="pickNet()">
+          <option value="nat">Internet access for apt/browser, hidden from campus LAN</option>
+          <option value="bridged">Own IP on campus/home router so other devices can reach it</option>
+          <option value="hostonly">Strict offline lab — talk ONLY to my host laptop (no internet)</option>
+        </select>
+        <p style="font-size:14px; margin-top:8px;">Tip: Most student labs start with <strong>NAT</strong> because it works immediately behind campus Wi-Fi without extra IP leases.</p>
+      </div>
+      <div class="subcard" id="netOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE TROUBLESHOOTING FINDER -->
+  <section id="troubleshoot" class="card bg-pink">
+    <div class="eyebrow" style="color:var(--ink);">INTERACTIVE 3 · DIAGNOSTICS</div>
+    <h2>VM Troubleshooting Finder 🛠️</h2>
+    <div class="grid-2">
+      <div class="subcard">
+        <label for="errSelect">Select the error or symptom you're seeing:</label>
+        <select id="errSelect" onchange="showFix()">
+          <option value="vtx">VT-x / AMD-V hardware virtualization is disabled</option>
+          <option value="arm">Ubuntu ISO won't boot on Apple Silicon (M1/M2/M3)</option>
+          <option value="net">VM boots fine, but ping / apt has no internet</option>
+          <option value="sf">Shared Folder shows "Permission Denied" in Ubuntu</option>
+          <option value="lag">Host laptop freezes or lags heavily when VM runs</option>
+          <option value="res">VM screen stays tiny (800×600) or clipboard won't copy</option>
+        </select>
+      </div>
+      <div class="subcard" id="fixOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 4. 6-QUESTION QUIZ -->
+  <section id="quiz" class="card">
+    <div class="eyebrow">INTERACTIVE 4 · SELF-CHECK QUIZ</div>
+    <h2>6-Question Virtualization Quiz 🧠</h2>
+    <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px;">
+      <div id="scoreBar" aria-live="polite" style="flex:1; font-family:Menlo,monospace; font-weight:700; padding:10px 14px; background:var(--yellow); border:2px solid var(--ink); border-radius:10px;">
+        Score: 0 / 0 answered (6 total)
+      </div>
+      <button type="button" class="btn bg-pink" onclick="renderQuiz()">🔄 Retake Quiz</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+  <!-- 5. GLOSSARY -->
+  <section id="glossary" class="card bg-purple">
+    <div class="eyebrow" style="color:var(--ink);">QUICK REFERENCE</div>
+    <h2>Virtualization Glossary 📖</h2>
+    <div class="grid-3">
+      <div class="subcard"><strong>Hypervisor:</strong> Software (Type-1 bare-metal or Type-2 hosted) that creates and runs virtual machines.</div>
+      <div class="subcard"><strong>Host vs. Guest OS:</strong> Host is your physical laptop's OS; Guest is the OS installed inside the VM.</div>
+      <div class="subcard"><strong>NAT Networking:</strong> Shares your host's internet connection while keeping the VM on a private internal IP.</div>
+      <div class="subcard"><strong>Bridged Adapter:</strong> Gives the VM its own direct IP address on the physical Wi-Fi or Ethernet network.</div>
+      <div class="subcard"><strong>Snapshot:</strong> Saved point-in-time state of a VM's disk and settings so you can roll back broken changes fast.</div>
+      <div class="subcard"><strong>Dynamic Virtual Disk:</strong> Virtual disk file (VDI/VMDK/QCOW2) that grows only as you add data, saving host storage.</div>
+    </div>
+  </section>
+
+  <footer>
+    Group 14 (Abhinav Pal, Samriddhi Srivastava, Tarun Verma, Sachin Kumar) · Galgotias University · L&amp;T EduTech<br>
+    Sources: <a href="https://www.virtualbox.org/manual/" target="_blank" rel="noopener noreferrer" style="color:var(--berry);font-weight:700;">Oracle VirtualBox Manual</a> ·
+    <a href="https://ubuntu.com/download" target="_blank" rel="noopener noreferrer" style="color:var(--berry);font-weight:700;">Ubuntu Official Downloads</a> ·
+    <a href="https://docs.getutm.app/" target="_blank" rel="noopener noreferrer" style="color:var(--berry);font-weight:700;">UTM Documentation</a>
+  </footer>
+</div>
+
+<script>
+function planVM() {
+  const arch = document.getElementById("hostArch").value;
+  const ram = +document.getElementById("hostRam").value;
+  const cpu = +document.getElementById("hostCpu").value;
+  const disk = +document.getElementById("hostDisk").value;
+  document.getElementById("vRam").textContent = ram;
+  document.getElementById("vCpu").textContent = cpu;
+  document.getElementById("vDisk").textContent = disk;
+
+  const gRam = ram <= 4 ? 2 : (ram === 8 ? 3 : Math.min(8, Math.floor(ram / 2)));
+  const gCpu = cpu <= 4 ? 1 : (cpu === 8 ? 2 : Math.min(4, Math.floor(cpu / 2)));
+  const gDisk = disk < 25 ? Math.max(10, Math.min(15, disk - 5)) : Math.min(25, Math.floor(disk * 0.6));
+  const hyper = arch === "arm64" ? "UTM (QEMU backend for snapshots on macOS 26.x) or VMware Fusion" : "Oracle VirtualBox or VMware Workstation";
+  const iso = arch === "arm64" ? "Ubuntu 24.04.5 LTS Server (~3.6 GB) or Desktop (~3.7 GB) ARM64 .iso" : "Ubuntu 24.04.5 LTS Server (~3.8 GB) or Desktop (~5.8 GB) AMD64 .iso";
+  const warn = disk < 25
+    ? `<div style="margin-top:10px; background:var(--coral); border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font-size:13px;"><strong>⚠️ Tight Disk Space (${disk} GB free):</strong> Canonical lists 5 GB minimum for Ubuntu Server ISO install and 25 GB suggested storage (plus ~3.6–5.8 GB for the ISO). Free up space before installing!</div>`
+    : `<div style="margin-top:10px; background:var(--lime); border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font-size:13px;"><strong>✅ Healthy Headroom:</strong> Host keeps ${ram - gRam} GB RAM and ${cpu - gCpu} cores free—no host lag expected.</div>`;
+
+  document.getElementById("vmPlanOut").innerHTML = `
+    <div>
+      <div class="eyebrow" style="color:var(--berry);">RECOMMENDED GUEST SPEC</div>
+      <h3 style="margin-bottom:8px;">${gRam} GB RAM · ${gCpu} vCPUs · ${gDisk} GB Dynamic Disk</h3>
+      <p style="font-size:14.5px; margin-bottom:6px;"><strong>Hypervisor:</strong> ${hyper}</p>
+      <p style="font-size:14.5px;"><strong>Matching OS ISO:</strong> ${iso}</p>
+    </div>
+    ${warn}`;
+}
+planVM();
+
+function pickNet() {
+  const g = document.getElementById("netGoal").value;
+  const map = {
+    nat: { title: "NAT (Network Address Translation)", bg: "var(--lime)", desc: "Best default for beginners. The VM shares your host's internet connection (great for apt updates and browsing) while staying isolated behind a private IP (e.g., 10.0.2.x in VirtualBox; ranges vary by hypervisor)." },
+    bridged: { title: "Bridged Adapter", bg: "var(--yellow)", desc: "Connects the VM directly to your Wi-Fi/Ethernet router so it gets its own LAN IP. Ideal for testing web servers or SSH from another device (note: some campus Wi-Fi blocks extra MAC addresses)." },
+    hostonly: { title: "Host-Only Adapter", bg: "var(--purple)", desc: "Creates an isolated private network strictly between your host laptop and the VM—zero internet access. Ideal for safe malware/security labs or offline client-server testing." }
+  };
+  const m = map[g];
+  const el = document.getElementById("netOut");
+  el.style.background = m.bg;
+  el.innerHTML = `<div class="eyebrow" style="color:var(--ink);">RECOMMENDED MODE</div><h3 style="margin-bottom:6px;">${m.title}</h3><p style="font-size:15px;">${m.desc}</p>`;
+}
+pickNet();
+
+function showFix() {
+  const k = document.getElementById("errSelect").value;
+  const fixes = {
+    vtx: { t: "Enable Hardware Virtualization in BIOS/UEFI", b: "Reboot into BIOS/UEFI (F2/Del/F10), enable <code>Intel VT-x</code> or <code>AMD-V / SVM</code>, save and reboot. On Windows, also check if Hyper-V / Memory Integrity conflicts with older VirtualBox builds." },
+    arm: { t: "Use an ARM64 ISO (Not x86_64)", b: "Apple M1/M2/M3 Macs are ARM64. Download an ARM64 ISO from Ubuntu’s ARM image directory (<code>cdimage.ubuntu.com</code>, ~3.6 GB Server / ~3.7 GB Desktop) so it runs natively on Apple Silicon in UTM or VMware Fusion." },
+    net: { t: "Check Adapter Mode & DNS", b: "Switch the VM network adapter to <strong>NAT</strong>, ensure 'Cable Connected' is checked, then test inside Ubuntu with <code>ip a</code> and <code>ping -c 3 1.1.1.1</code>." },
+    sf: { t: "Add User to Shared Folder Group", b: "In VirtualBox Ubuntu guest, run <code>sudo usermod -aG vboxsf $USER</code> and reboot. In UTM, match your backend: use <code>mount -t 9p -o trans=virtio share /mnt/shared</code> (QEMU VirtFS) or <code>mount -t virtiofs share /mnt/shared</code> (Apple Virtualization)." },
+    lag: { t: "Lower Guest RAM / vCPUs Below 50%", b: "Power off the VM and reduce Guest RAM to ≤ 50% of Host RAM (e.g., 2–4 GB on an 8 GB laptop) and vCPUs to 2. Close heavy host browser tabs while the VM runs." },
+    res: { t: "Install Guest Additions / SPICE Tools", b: "Install VirtualBox Guest Additions (<code>sudo apt install build-essential dkms</code> then run the Guest Additions ISO) or <code>spice-vdagent</code> in UTM for auto-resizing and bidirectional clipboard." }
+  };
+  const f = fixes[k];
+  document.getElementById("fixOut").innerHTML = `<div class="eyebrow" style="color:var(--berry);">RECOMMENDED FIX</div><h3 style="margin-bottom:8px;">${f.t}</h3><p style="font-size:15px;">${f.b}</p>`;
+}
+showFix();
+
+const quizData = [
+  { q: "1. VirtualBox, VMware Workstation, and UTM are examples of:", opts: ["Type-1 bare-metal hypervisors", "Type-2 hosted hypervisors running on top of a host OS", "Cloud SaaS spreadsheets"], ans: 1, exp: "Type-2 hypervisors run as applications on top of your existing Windows, macOS, or Linux host OS." },
+  { q: "2. On an 8 GB RAM laptop, what is a safe Guest RAM allocation?", opts: ["7 GB so the VM is fast", "2 GB to 4 GB (≤ 50% of host RAM)", "12 GB using swap"], ans: 1, exp: "Allocating >50% RAM starves the host OS and causes heavy lag or crashes." },
+  { q: "3. Which networking mode shares host internet immediately while hiding the VM behind a private IP?", opts: ["NAT", "Host-Only", "Internal Only"], ans: 0, exp: "NAT (Network Address Translation) is the safest default for instant guest internet access." },
+  { q: "4. Why choose a 'Dynamically Allocated' virtual disk over a Fixed disk on a student laptop?", opts: ["It starts small and grows only as data is added, saving host storage", "It doubles CPU clock speed", "It removes the need for an OS ISO"], ans: 0, exp: "Dynamic disks only consume real host storage as files are written inside the VM." },
+  { q: "5. Why should you take a Snapshot right after a clean Ubuntu install?", opts: ["To increase internet bandwidth", "To roll back in seconds if a later lab experiment breaks the OS", "To delete the ISO permanently"], ans: 1, exp: "A clean base snapshot lets you safely experiment and restore working state instantly." },
+  { q: "6. Which Ubuntu ISO architecture runs natively on an Apple M1/M2/M3 Mac?", opts: ["amd64 (x86_64)", "arm64 (aarch64)", "32-bit i386"], ans: 1, exp: "Apple Silicon uses ARM64, so an arm64 ISO runs natively via Apple Virtualization." }
+];
+
+let answered = new Set(), score = 0;
+function renderQuiz() {
+  answered = new Set(); score = 0;
+  document.getElementById("scoreBar").textContent = `Score: 0 / 0 answered (${quizData.length} total)`;
+  const qList = document.getElementById("quizList");
+  qList.innerHTML = "";
+  quizData.forEach((item, qi) => {
+    const box = document.createElement("div");
+    box.className = "q-block";
+    let html = `<div style="font-weight:700; margin-bottom:6px;">${item.q}</div>`;
+    item.opts.forEach((opt, oi) => {
+      html += `<button type="button" class="opt-btn" onclick="answerQ(${qi},${oi},this)">${opt}</button>`;
+    });
+    html += `<div class="feedback" id="q-fb-${qi}" aria-live="polite"></div>`;
+    box.innerHTML = html;
+    qList.appendChild(box);
+  });
+}
+function answerQ(qi, oi, btn) {
+  const item = quizData[qi];
+  const parent = btn.parentElement;
+  if (answered.has(qi)) return;
+  answered.add(qi);
+  const ok = oi === item.ans;
+  if (ok) score++;
+  btn.classList.add(ok ? "correct" : "wrong");
+  if (!ok) parent.querySelectorAll(".opt-btn")[item.ans].classList.add("correct");
+  document.getElementById("q-fb-" + qi).textContent = (ok ? "✅ Correct! " : "❌ Not quite. ") + item.exp;
+  document.getElementById("scoreBar").textContent = `Score: ${score} / ${answered.size} answered (${quizData.length} total)`;
+}
+renderQuiz();
+</script>
+</body>
+</html>
