@@ -234,9 +234,9 @@ function planVM() {
   document.getElementById("vCpu").textContent = cpu;
   document.getElementById("vDisk").textContent = disk;
 
-  const gRam = ram <= 4 ? 2 : (ram === 8 ? 3 : Math.min(8, Math.floor(ram / 2)));
+  const gRam = ram <= 4 ? 2 : (ram === 8 ? 3 : (ram === 16 ? 6 : Math.min(8, Math.floor(ram / 2))));
   const gCpu = cpu <= 4 ? 1 : (cpu === 8 ? 2 : Math.min(4, Math.floor(cpu / 2)));
-  const gDisk = disk < 25 ? Math.max(10, Math.min(15, disk - 5)) : Math.min(25, Math.floor(disk * 0.6));
+  const gDisk = disk < 25 ? Math.max(10, Math.min(15, disk - 5)) : Math.min(25, Math.max(20, Math.floor(disk * 0.6)));
   const hyper = arch === "arm64" ? "UTM (QEMU backend for snapshots on macOS 26.x) or VMware Fusion" : "Oracle VirtualBox or VMware Workstation";
   const iso = arch === "arm64" ? "Ubuntu 24.04.5 LTS Server (~3.6 GB) or Desktop (~3.7 GB) ARM64 .iso" : "Ubuntu 24.04.5 LTS Server (~3.8 GB) or Desktop (~5.8 GB) AMD64 .iso";
   const warn = disk < 25
@@ -246,7 +246,7 @@ function planVM() {
   document.getElementById("vmPlanOut").innerHTML = `
     <div>
       <div class="eyebrow" style="color:var(--berry);">RECOMMENDED GUEST SPEC</div>
-      <h3 style="margin-bottom:8px;">${gRam} GB RAM · ${gCpu} vCPUs · ${gDisk} GB Dynamic Disk</h3>
+      <h3 style="margin-bottom:8px;">${gRam} GB RAM · ${gCpu} vCPUs · ${gDisk} GB Dynamic Disk${disk < 25 ? " (Server-only min; 20–25 GB suggested)" : ""}</h3>
       <p style="font-size:14.5px; margin-bottom:6px;"><strong>Hypervisor:</strong> ${hyper}</p>
       <p style="font-size:14.5px;"><strong>Matching OS ISO:</strong> ${iso}</p>
     </div>
